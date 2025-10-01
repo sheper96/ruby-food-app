@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_03_034608) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_30_230353) do
   create_table "menu_items", force: :cascade do |t|
     t.string "name"
     t.decimal "price"
@@ -54,6 +54,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_03_034608) do
     t.string "password_digest"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "role", default: "customer"
   end
 
   add_foreign_key "menu_items", "restaurants"
