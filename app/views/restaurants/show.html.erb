@@ -1,10 +1,40 @@
-<p style="color: green"><%= notice %></p>
+<h1><%= @restaurant.name %></h1>
+<p>Адрес: <%= @restaurant.address %></p>
 
-<%= render @restaurant %>
+<h2>Menu</h2>
 
-<div>
-  <%= link_to "Edit this restaurant", edit_restaurant_path(@restaurant) %> |
-  <%= link_to "Back to restaurants", restaurants_path %>
+<% if @menu_items.any? %>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Meal</th>
+        <th>Price</th>
+        <th>Order</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @menu_items.each do |item| %>
+        <tr>
+          <td><%= item.name %></td>
+          <td><%= number_to_currency(item.price) %></td>
+          <td>
+            <%= button_to "Add to Cart", add_item_cart_path(menu_item_id: item.id, quantity: 1), method: :post %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>Not added yet</p>
+<% end %>
+<% if flash[:alert] %>
+    <div class="alert alert-danger"><%= flash[:alert] %></div>
+  <% end %>
+<hr>
 
-  <%= button_to "Destroy this restaurant", @restaurant, method: :delete %>
-</div>
+
+<% if current_user %>
+  <%= link_to 'Cart', orders_path %>
+<% end %>
+
+<p><%= link_to 'Restaurants', restaurants_path %></p>

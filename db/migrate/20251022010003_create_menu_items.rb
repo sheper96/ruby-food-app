@@ -3,7 +3,6 @@ class CreateMenuItems < ActiveRecord::Migration[8.0]
     create_table :menu_items do |t|
       t.string :name
       t.decimal :price
-      t.text :description
       t.references :restaurant, null: false, foreign_key: true
 
       t.timestamps

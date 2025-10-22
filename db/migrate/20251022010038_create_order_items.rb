@@ -4,6 +4,7 @@ class CreateOrderItems < ActiveRecord::Migration[8.0]
       t.references :order, null: false, foreign_key: true
       t.references :menu_item, null: false, foreign_key: true
       t.integer :quantity
+      t.decimal :price
 
       t.timestamps
     end
