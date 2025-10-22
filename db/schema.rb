@@ -10,11 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_30_230353) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_22_010038) do
+  create_table "cart_items", force: :cascade do |t|
+    t.integer "cart_id", null: false
+    t.integer "menu_item_id", null: false
+    t.integer "quantity"
+    t.decimal "price"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cart_id"], name: "index_cart_items_on_cart_id"
+    t.index ["menu_item_id"], name: "index_cart_items_on_menu_item_id"
+  end
+
+  create_table "carts", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_carts_on_user_id"
+  end
+
   create_table "menu_items", force: :cascade do |t|
     t.string "name"
     t.decimal "price"
-    t.text "description"
     t.integer "restaurant_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -25,6 +42,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_230353) do
     t.integer "order_id", null: false
     t.integer "menu_item_id", null: false
     t.integer "quantity"
+    t.decimal "price"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["menu_item_id"], name: "index_order_items_on_menu_item_id"
@@ -35,6 +53,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_230353) do
     t.integer "user_id", null: false
     t.integer "restaurant_id", null: false
     t.string "status"
+    t.decimal "total"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["restaurant_id"], name: "index_orders_on_restaurant_id"
@@ -54,9 +73,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_230353) do
     t.string "password_digest"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "role", default: "customer"
   end
 
+  add_foreign_key "cart_items", "carts"
+  add_foreign_key "cart_items", "menu_items"
+  add_foreign_key "carts", "users"
   add_foreign_key "menu_items", "restaurants"
   add_foreign_key "order_items", "menu_items"
   add_foreign_key "order_items", "orders"

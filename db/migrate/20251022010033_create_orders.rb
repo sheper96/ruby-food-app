@@ -4,6 +4,7 @@ class CreateOrders < ActiveRecord::Migration[8.0]
       t.references :user, null: false, foreign_key: true
       t.references :restaurant, null: false, foreign_key: true
       t.string :status
+      t.decimal :total
 
       t.timestamps
     end
